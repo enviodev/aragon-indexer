@@ -55,6 +55,7 @@ export async function incrementDaoVoteCount(
 export async function trackPluginActivity(
   context: Context,
   params: {
+    chainId: number;
     pluginId: string;
     pluginAddress: string;
     memberAddress: string;

@@ -78,7 +78,8 @@ describe("End-to-End: Full DAO Lifecycle", () => {
 
     // Verify vote structure
     const vote = votes[0];
-    expect(vote.chainId).toBe(1);
+    // Entities in `changes` are not stamped with chainId; the change carries it.
+    expect(voting.changes.find((b: any) => b.Vote?.sets?.includes(vote))?.chainId).toBe(1);
     expect(vote.memberAddress).toMatch(/^0x[a-fA-F0-9]{40}$/);
     expect(typeof vote.votingPower).toBe("bigint");
     expect(vote.plugin_id).toBe(`1-${pluginAddr}`);

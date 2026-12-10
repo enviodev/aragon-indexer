@@ -13,7 +13,6 @@ indexer.onEvent(
 
   context.LockToVoteMember.set({
     id,
-    chainId,
     lockManagerAddress,
     memberAddress,
     lockedAmount: currentAmount + event.params.amount,

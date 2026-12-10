@@ -20,7 +20,6 @@ indexer.onEvent(
 
   context.Dao.set({
     id,
-    chainId,
     address: daoAddress,
     blockNumber: event.block.number,
     blockTimestamp: event.block.timestamp,

@@ -10,7 +10,6 @@ indexer.onEvent(
 
   context.Gauge.set({
     id,
-    chainId,
     address: gaugeAddress,
     pluginAddress,
     creatorAddress: event.params.creator,
@@ -68,7 +67,6 @@ indexer.onEvent(
 
   context.GaugeVote.set({
     id,
-    chainId,
     pluginAddress,
     gaugeAddress: event.params.gauge,
     voterAddress: event.params.voter,
@@ -93,7 +91,6 @@ indexer.onEvent(
 
   context.GaugeVote.set({
     id,
-    chainId,
     pluginAddress,
     gaugeAddress: event.params.gauge,
     voterAddress: event.params.voter,

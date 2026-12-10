@@ -11,7 +11,6 @@ indexer.onEvent(
   const id = `${chainId}-${event.transaction.hash}-${event.logIndex}`;
   context.DelegateChangedEvent.set({
     id,
-    chainId,
     tokenAddress,
     delegator: event.params.delegator,
     fromDelegate: event.params.fromDelegate,
@@ -35,7 +34,6 @@ indexer.onEvent(
   const eventId = `${chainId}-${event.transaction.hash}-${event.logIndex}`;
   context.DelegateVotesChangedEvent.set({
     id: eventId,
-    chainId,
     tokenAddress,
     delegate,
     previousVotes: event.params.previousBalance,
@@ -50,7 +48,6 @@ indexer.onEvent(
 
   context.TokenMember.set({
     id: tokenMemberId,
-    chainId,
     tokenAddress,
     memberAddress: delegate,
     votingPower: event.params.newBalance,

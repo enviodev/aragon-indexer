@@ -11,7 +11,6 @@ indexer.onEvent(
 
   context.SelectorPermission.set({
     id,
-    chainId,
     conditionAddress,
     selector,
     whereAddress,
@@ -48,7 +47,6 @@ indexer.onEvent(
 
   context.NativeTransferPermission.set({
     id,
-    chainId,
     conditionAddress,
     whereAddress,
     allowed: true,

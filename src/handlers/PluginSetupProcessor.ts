@@ -152,7 +152,6 @@ indexer.onEvent(
     // Create setup log
     context.PluginSetupLog.set({
       id,
-      chainId,
       event: "InstallationPrepared",
       blockNumber: event.block.number,
       transactionHash: event.transaction.hash,
@@ -194,7 +193,6 @@ indexer.onEvent(
     if (!existingPlugin) {
       context.Plugin.set({
         id: pluginId,
-        chainId,
         address: pluginAddress,
         dao_id: daoId,
         daoAddress,
@@ -227,7 +225,6 @@ indexer.onEvent(
           });
           context.Token.set({
             id: tokenId,
-            chainId,
             address: tokenAddress,
             name: metadata?.name,
             symbol: metadata?.symbol,
@@ -256,7 +253,6 @@ indexer.onEvent(
     // Create setup log
     context.PluginSetupLog.set({
       id,
-      chainId,
       event: "InstallationApplied",
       blockNumber: event.block.number,
       transactionHash: event.transaction.hash,
@@ -292,7 +288,6 @@ indexer.onEvent(
 
   context.PluginSetupLog.set({
     id,
-    chainId,
     event: "UpdatePrepared",
     blockNumber: event.block.number,
     transactionHash: event.transaction.hash,
@@ -320,7 +315,6 @@ indexer.onEvent(
 
   context.PluginSetupLog.set({
     id,
-    chainId,
     event: "UpdateApplied",
     blockNumber: event.block.number,
     transactionHash: event.transaction.hash,
@@ -356,7 +350,6 @@ indexer.onEvent(
 
     context.PluginSetupLog.set({
       id,
-      chainId,
       event: "UninstallationPrepared",
       blockNumber: event.block.number,
       transactionHash: event.transaction.hash,
@@ -384,7 +377,6 @@ indexer.onEvent(
 
     context.PluginSetupLog.set({
       id,
-      chainId,
       event: "UninstallationApplied",
       blockNumber: event.block.number,
       transactionHash: event.transaction.hash,

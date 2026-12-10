@@ -16,7 +16,8 @@ describe("DAO Permissions — Granted & Revoked", () => {
     expect(permissions.length).toBeGreaterThan(0);
 
     const perm = permissions[0];
-    expect(perm.chainId).toBe(1);
+    // Entities in `changes` are not stamped with chainId; the change carries it.
+    expect(result.changes.find((b: any) => b.DaoPermission?.sets?.includes(perm))?.chainId).toBe(1);
     expect(perm.event).toBe("Granted");
     expect(perm.permissionId).toMatch(/^0x[a-fA-F0-9]{64}$/);
     expect(perm.whoAddress).toMatch(/^0x[a-fA-F0-9]{40}$/);
@@ -77,7 +78,7 @@ describe("PluginRepoRegistry", () => {
     expect(repos.length).toBeGreaterThan(0);
 
     const repo = repos[0];
-    expect(repo.chainId).toBe(1);
+    expect(result.changes.find((b: any) => b.PluginRepo?.sets?.includes(repo))?.chainId).toBe(1);
     expect(repo.subdomain).toBeDefined();
     expect(repo.subdomain.length).toBeGreaterThan(0);
     expect(repo.address).toMatch(/^0x[a-fA-F0-9]{40}$/);

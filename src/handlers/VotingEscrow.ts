@@ -10,7 +10,6 @@ indexer.onEvent(
 
   context.Lock.set({
     id: lockId,
-    chainId,
     escrowAddress,
     tokenId,
     memberAddress: event.params.depositor,
@@ -63,7 +62,6 @@ indexer.onEvent(
 
   context.TokenDelegation.set({
     id,
-    chainId,
     escrowAddress,
     delegator: event.params.sender,
     delegatee: event.params.delegatee,

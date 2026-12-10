@@ -11,7 +11,6 @@ indexer.onEvent(
 
   context.PluginRepo.set({
     id,
-    chainId,
     address: event.params.pluginRepo,
     subdomain: event.params.subdomain,
     blockNumber: event.block.number,

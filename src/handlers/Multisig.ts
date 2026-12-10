@@ -21,7 +21,6 @@ indexer.onEvent(
   const settingId = `${chainId}-${pluginAddress}-${event.transaction.hash}`;
   context.PluginSetting.set({
     id: settingId,
-    chainId,
     plugin_id: pluginId,
     pluginAddress,
     blockNumber: event.block.number,
@@ -54,7 +53,6 @@ indexer.onEvent(
     const memberId = `${chainId}-${pluginAddress}-${member}`;
     context.PluginMember.set({
       id: memberId,
-      chainId,
       plugin_id: pluginId,
       pluginAddress,
       memberAddress: member,
@@ -118,7 +116,6 @@ indexer.onEvent(
   const proposalId = `${chainId}-${pluginAddress}-${proposalIndex}`;
   context.Proposal.set({
     id: proposalId,
-    chainId,
     dao_id: plugin.dao_id,
     plugin_id: pluginId,
     daoAddress: plugin.daoAddress,
@@ -193,7 +190,6 @@ indexer.onEvent(
   const voteId = `${chainId}-${pluginAddress}-${proposalIndex}-${event.params.approver}`;
   context.Vote.set({
     id: voteId,
-    chainId,
     plugin_id: pluginId,
     proposal_id: proposalId,
     blockNumber: event.block.number,

@@ -88,7 +88,6 @@ indexer.onEvent(
     const proposalId = `${chainId}-${pluginAddress}-${proposalIndex}`;
     context.Proposal.set({
       id: proposalId,
-      chainId,
       dao_id: plugin.dao_id,
       plugin_id: pluginId,
       daoAddress: plugin.daoAddress,

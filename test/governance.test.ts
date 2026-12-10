@@ -18,7 +18,8 @@ describe("Multisig Governance", () => {
     const votes = result.changes.flatMap((b: any) => b.Vote?.sets || []);
     if (votes.length > 0) {
       const vote = votes[0];
-      expect(vote.chainId).toBe(1);
+      // Entities in `changes` are not stamped with chainId; the change carries it.
+      expect(result.changes.find((b: any) => b.Vote?.sets?.includes(vote))?.chainId).toBe(1);
       expect(vote.memberAddress).toMatch(/^0x[a-fA-F0-9]{40}$/);
       expect(vote.voteOption).toBe(2); // Approved = Yes
       expect(vote.pluginAddress).toBeDefined();

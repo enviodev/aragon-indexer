@@ -17,7 +17,8 @@ describe("DAORegistry — DAO Creation", () => {
     expect(daoSets.length).toBeGreaterThan(0);
 
     const dao = daoSets[0];
-    expect(dao.chainId).toBe(1);
+    // Entities in `changes` are not stamped with chainId; the change carries it.
+    expect(result.changes.find((b: any) => b.Dao?.sets?.includes(dao))?.chainId).toBe(1);
     expect(dao.address).toMatch(/^0x[a-fA-F0-9]{40}$/);
     expect(dao.creatorAddress).toMatch(/^0x[a-fA-F0-9]{40}$/);
     expect(dao.blockNumber).toBe(16726392);

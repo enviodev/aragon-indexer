@@ -10,7 +10,6 @@ indexer.onEvent(
 
   context.Campaign.set({
     id,
-    chainId,
     pluginAddress,
     campaignId,
     metadataUri: event.params.metadataUri || undefined,

@@ -64,7 +64,6 @@ indexer.onEvent(
 
   context.DaoPermission.set({
     id,
-    chainId,
     dao_id: daoId,
     daoAddress,
     blockNumber: event.block.number,
@@ -93,7 +92,6 @@ indexer.onEvent(
 
   context.DaoPermission.set({
     id,
-    chainId,
     dao_id: daoId,
     daoAddress,
     blockNumber: event.block.number,

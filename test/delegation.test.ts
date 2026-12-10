@@ -31,7 +31,8 @@ describe("GovernanceERC20 — Delegation Tracking", () => {
       (b: any) => b.DelegateVotesChangedEvent?.sets || []
     );
     if (events.length > 0) {
-      expect(events[0].chainId).toBe(1);
+      // Entities in `changes` are not stamped with chainId; the change carries it.
+      expect(result.changes.find((b: any) => b.DelegateVotesChangedEvent?.sets?.includes(events[0]))?.chainId).toBe(1);
       expect(events[0].tokenAddress).toMatch(/^0x[a-fA-F0-9]{40}$/);
       expect(events[0].delegate).toMatch(/^0x[a-fA-F0-9]{40}$/);
       expect(events[0].newVotes).toBeDefined();
@@ -68,7 +69,7 @@ describe("GovernanceERC20 — Delegation Tracking", () => {
     const tokens = result.changes.flatMap((b: any) => b.Token?.sets || []);
     if (tokens.length > 0) {
       const token = tokens[0];
-      expect(token.chainId).toBe(1);
+      expect(result.changes.find((b: any) => b.Token?.sets?.includes(token))?.chainId).toBe(1);
       expect(token.address).toMatch(/^0x[a-fA-F0-9]{40}$/);
       // Metadata may or may not be populated depending on RPC availability
       // but the entity should exist
